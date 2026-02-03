@@ -1,0 +1,23 @@
+[project]
+name = "switchedon"
+version = "0.0.1"
+description = "SwitchedOn company addon – ConnectTeam and OpenSolar integrations for ERPNext"
+authors = [{ name = "William Luke", email = "william@switchedon.world" }]
+requires-python = ">=3.10"
+dependencies = ["requests", "openpyxl"]
+
+[build-system]
+requires = ["setuptools>=42", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["switchedon*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short --strict-markers"
+markers = ["slow: marks tests that do I/O or sleep"]
+
+[tool.coverage.run]
+source = ["switchedon/switchedon"]

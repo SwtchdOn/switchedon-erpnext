@@ -1,0 +1,160 @@
+{
+    "actions": [],
+    "creation": "2025-01-01 00:00:00.000000",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "field_order": [
+        "api_configuration_section",
+        "api_base_url",
+        "username",
+        "password",
+        "column_break_api_1",
+        "two_fa_token",
+        "org_id",
+        "connection_status",
+        "token_section",
+        "cached_bearer_token",
+        "column_break_token",
+        "token_expires_at",
+        "sync_configuration_section",
+        "enable_auto_sync",
+        "sync_frequency",
+        "column_break_sync",
+        "default_company",
+        "contact_create_as"
+    ],
+    "fields": [
+        {
+            "fieldname": "api_configuration_section",
+            "fieldtype": "Section Break",
+            "label": "API Configuration"
+        },
+        {
+            "fieldname": "api_base_url",
+            "fieldtype": "Data",
+            "default": "https://api.opensolar.com",
+            "label": "API Base URL"
+        },
+        {
+            "fieldname": "username",
+            "fieldtype": "Data",
+            "label": "Username",
+            "reqd": 1
+        },
+        {
+            "fieldname": "password",
+            "fieldtype": "Password",
+            "label": "Password",
+            "reqd": 1
+        },
+        {
+            "fieldname": "column_break_api_1",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "two_fa_token",
+            "fieldtype": "Password",
+            "label": "2FA Token",
+            "description": "Optional: for accounts with multi-factor authentication"
+        },
+        {
+            "fieldname": "org_id",
+            "fieldtype": "Data",
+            "label": "Organization ID",
+            "reqd": 1
+        },
+        {
+            "fieldname": "connection_status",
+            "fieldtype": "Data",
+            "label": "Connection Status",
+            "read_only": 1,
+            "default": "Not Connected"
+        },
+        {
+            "fieldname": "token_section",
+            "fieldtype": "Section Break",
+            "label": "Token Cache",
+            "collapsible": 1,
+            "hidden": 1
+        },
+        {
+            "fieldname": "cached_bearer_token",
+            "fieldtype": "Password",
+            "label": "Cached Bearer Token",
+            "read_only": 1,
+            "hidden": 1
+        },
+        {
+            "fieldname": "column_break_token",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "token_expires_at",
+            "fieldtype": "Datetime",
+            "label": "Token Expires At",
+            "read_only": 1,
+            "hidden": 1
+        },
+        {
+            "fieldname": "sync_configuration_section",
+            "fieldtype": "Section Break",
+            "label": "Sync Configuration"
+        },
+        {
+            "fieldname": "enable_auto_sync",
+            "fieldtype": "Check",
+            "label": "Enable Auto Sync",
+            "default": "0"
+        },
+        {
+            "fieldname": "sync_frequency",
+            "fieldtype": "Select",
+            "label": "Sync Frequency",
+            "options": "\nHourly\nEvery 6 Hours\nDaily",
+            "depends_on": "enable_auto_sync"
+        },
+        {
+            "fieldname": "column_break_sync",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "default_company",
+            "fieldtype": "Link",
+            "label": "Default Company",
+            "options": "Company",
+            "reqd": 1
+        },
+        {
+            "fieldname": "contact_create_as",
+            "fieldtype": "Select",
+            "label": "Create Contacts As",
+            "options": "Customer\nLead",
+            "default": "Customer"
+        }
+    ],
+    "index_web_pages_for_search": 0,
+    "issingle": 1,
+    "links": [],
+    "modified": "2025-01-01 00:00:00.000000",
+    "modified_by": "Administrator",
+    "module": "SwitchedOn",
+    "name": "OpenSolar Settings",
+    "naming_rule": "Expression (old style)",
+    "owner": "Administrator",
+    "permissions": [
+        {
+            "create": 1,
+            "delete": 1,
+            "email": 1,
+            "print": 1,
+            "read": 1,
+            "role": "System Manager",
+            "share": 1,
+            "write": 1
+        }
+    ],
+    "sort_field": "creation",
+    "sort_order": "DESC",
+    "states": [],
+    "track_changes": 1
+}

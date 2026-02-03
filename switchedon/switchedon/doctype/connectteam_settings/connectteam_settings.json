@@ -1,0 +1,225 @@
+{
+    "actions": [],
+    "creation": "2025-01-01 00:00:00.000000",
+    "doctype": "DocType",
+    "engine": "InnoDB",
+    "field_order": [
+        "api_configuration_section",
+        "api_key",
+        "api_base_url",
+        "time_clock_id",
+        "column_break_api",
+        "connection_status",
+        "sync_configuration_section",
+        "enable_auto_sync",
+        "sync_frequency",
+        "sync_start_date",
+        "column_break_sync",
+        "default_activity_type",
+        "auto_submit_timesheets",
+        "default_mappings_section",
+        "default_company",
+        "default_customer",
+        "column_break_defaults",
+        "default_currency",
+        "default_service_item",
+        "employee_billing_rates_section",
+        "employee_billing_rates",
+        "job_mappings_section",
+        "job_mappings",
+        "csv_import_section",
+        "csv_import_file",
+        "column_break_csv",
+        "csv_date_format"
+    ],
+    "fields": [
+        {
+            "fieldname": "api_configuration_section",
+            "fieldtype": "Section Break",
+            "label": "API Configuration"
+        },
+        {
+            "fieldname": "api_key",
+            "fieldtype": "Password",
+            "label": "API Key"
+        },
+        {
+            "fieldname": "api_base_url",
+            "fieldtype": "Data",
+            "default": "https://api.connecteam.com",
+            "label": "API Base URL"
+        },
+        {
+            "fieldname": "time_clock_id",
+            "fieldtype": "Data",
+            "label": "Time Clock ID",
+            "description": "ConnectTeam Time Clock instance ID"
+        },
+        {
+            "fieldname": "column_break_api",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "connection_status",
+            "fieldtype": "Data",
+            "label": "Connection Status",
+            "read_only": 1,
+            "default": "Not Connected"
+        },
+        {
+            "fieldname": "sync_configuration_section",
+            "fieldtype": "Section Break",
+            "label": "Sync Configuration"
+        },
+        {
+            "fieldname": "enable_auto_sync",
+            "fieldtype": "Check",
+            "label": "Enable Auto Sync",
+            "default": "0"
+        },
+        {
+            "fieldname": "sync_frequency",
+            "fieldtype": "Select",
+            "label": "Sync Frequency",
+            "options": "\nHourly\nEvery 6 Hours\nDaily",
+            "depends_on": "enable_auto_sync"
+        },
+        {
+            "fieldname": "sync_start_date",
+            "fieldtype": "Date",
+            "label": "Sync Start Date",
+            "description": "Only fetch records from this date onwards"
+        },
+        {
+            "fieldname": "column_break_sync",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "default_activity_type",
+            "fieldtype": "Link",
+            "label": "Default Activity Type",
+            "options": "Activity Type"
+        },
+        {
+            "fieldname": "auto_submit_timesheets",
+            "fieldtype": "Check",
+            "label": "Auto Submit Timesheets",
+            "default": "0"
+        },
+        {
+            "fieldname": "default_mappings_section",
+            "fieldtype": "Section Break",
+            "label": "Default Mappings"
+        },
+        {
+            "fieldname": "default_company",
+            "fieldtype": "Link",
+            "label": "Default Company",
+            "options": "Company",
+            "reqd": 1
+        },
+        {
+            "fieldname": "default_customer",
+            "fieldtype": "Link",
+            "label": "Default Customer",
+            "options": "Customer",
+            "description": "Fallback customer for invoicing"
+        },
+        {
+            "fieldname": "column_break_defaults",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "default_currency",
+            "fieldtype": "Link",
+            "label": "Default Currency",
+            "options": "Currency"
+        },
+        {
+            "fieldname": "default_service_item",
+            "fieldtype": "Link",
+            "label": "Default Service Item",
+            "options": "Item",
+            "description": "Item used on Sales Invoices created from Timesheets"
+        },
+        {
+            "fieldname": "employee_billing_rates_section",
+            "fieldtype": "Section Break",
+            "label": "Employee Billing Rates"
+        },
+        {
+            "fieldname": "employee_billing_rates",
+            "fieldtype": "Table",
+            "label": "Employee Billing Rates",
+            "options": "Employee Billing Rate"
+        },
+        {
+            "fieldname": "job_mappings_section",
+            "fieldtype": "Section Break",
+            "label": "Job Mappings"
+        },
+        {
+            "fieldname": "job_mappings",
+            "fieldtype": "Table",
+            "label": "Job Mappings",
+            "options": "ConnectTeam Job Mapping"
+        },
+        {
+            "fieldname": "csv_import_section",
+            "fieldtype": "Section Break",
+            "label": "CSV Import",
+            "collapsible": 1
+        },
+        {
+            "fieldname": "csv_import_file",
+            "fieldtype": "Attach",
+            "label": "CSV/Excel Import File"
+        },
+        {
+            "fieldname": "column_break_csv",
+            "fieldtype": "Column Break"
+        },
+        {
+            "fieldname": "csv_date_format",
+            "fieldtype": "Select",
+            "label": "CSV Date Format",
+            "options": "\n%Y-%m-%d %H:%M:%S\n%d/%m/%Y %H:%M:%S\n%m/%d/%Y %H:%M:%S\n%d/%m/%Y %H:%M\n%m/%d/%Y %H:%M\n%Y-%m-%dT%H:%M:%S",
+            "default": "%Y-%m-%d %H:%M:%S"
+        }
+    ],
+    "index_web_pages_for_search": 0,
+    "issingle": 1,
+    "links": [],
+    "modified": "2025-01-01 00:00:00.000000",
+    "modified_by": "Administrator",
+    "module": "SwitchedOn",
+    "name": "ConnectTeam Settings",
+    "naming_rule": "Expression (old style)",
+    "owner": "Administrator",
+    "permissions": [
+        {
+            "create": 1,
+            "delete": 1,
+            "email": 1,
+            "print": 1,
+            "read": 1,
+            "role": "System Manager",
+            "share": 1,
+            "write": 1
+        },
+        {
+            "create": 1,
+            "delete": 1,
+            "email": 1,
+            "print": 1,
+            "read": 1,
+            "role": "HR Manager",
+            "share": 1,
+            "write": 1
+        }
+    ],
+    "sort_field": "creation",
+    "sort_order": "DESC",
+    "states": [],
+    "track_changes": 1
+}

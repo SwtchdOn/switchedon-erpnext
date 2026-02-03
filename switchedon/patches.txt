@@ -1,0 +1,1 @@
+switchedon.patches.rename_module_v0_1
